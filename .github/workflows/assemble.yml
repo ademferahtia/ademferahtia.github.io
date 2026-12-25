@@ -1,0 +1,26 @@
+name: Put the site together
+on:
+  push:
+    branches: [main]
+    paths: ["parts/part_33"]
+permissions:
+  contents: write
+jobs:
+  join:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join the parts and check them
+        run: |
+          cat parts/part_* > /tmp/site.tar
+          echo "5ab11c3c78b21f0d43a3e27776da365bad00fe527bd1f5ef7dd475e5b2ca40e6  /tmp/site.tar" | sha256sum -c -
+          tar xf /tmp/site.tar -C .
+          git rm -rq parts
+          rm -rf parts
+      - name: Save the site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add the portfolio site"
+          git push
