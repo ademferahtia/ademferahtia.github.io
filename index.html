@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adem Ferahtia | Video editor</title>
+<link rel="canonical" href="https://ademferahtia.github.io/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website"><meta property="og:url" content="https://ademferahtia.github.io/">
+<meta property="og:title" content="Adem Ferahtia | Video editor"><meta property="og:description" content="You film it. I’ll make it hard to skip. YouTube videos, ads and shorts.">
+<meta property="og:image" content="https://ademferahtia.github.io/thumb.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#e9e6ff">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Adem Ferahtia edits YouTube videos, ads and shorts. Watch his showreel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;800&display=swap">
+<style>
+:root{color-scheme:light;--blue:#2a10f0;--ink:#150b45;--soft:#e9e6ff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:#fff}
+body{margin:0;color:var(--ink);font:500 18px/1.5 "Inter Tight",Inter,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2{margin:0;font-weight:800;letter-spacing:-.022em;line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,46px)}p{margin:0}
+img,video{display:block;max-width:100%}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+.band{padding:clamp(48px,6vw,84px) max(5vw,18px)}.in{max-width:1160px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 30px;border:0;border-radius:99px;background:var(--blue);color:#fff;font-weight:600;font-size:19px;text-decoration:none}
+.btn:hover{background:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--soft);padding:10px max(5vw,18px)}
+.bar .in{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar b{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.bar .btn{min-height:46px;padding:0 22px;font-size:17px}
+.hero{background:var(--soft);padding:clamp(14px,2.4vw,30px) max(5vw,18px) clamp(40px,5vw,64px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,6vw,90px);align-items:center}
+h1{font-size:clamp(46px,8.2vw,114px)}
+.hero p{font-size:clamp(20px,2vw,25px);line-height:1.4;margin:20px 0 30px;text-wrap:balance}
+.reel{position:relative;height:min(76vh,680px);min-height:460px;aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:var(--ink)}
+.reel video{width:100%;height:100%;object-fit:cover}
+#snd{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border:0;border-radius:99px;background:#fff;color:var(--blue);font-weight:600;font-size:18px;white-space:nowrap}
+#snd:hover{background:var(--blue);color:#fff}#snd svg{width:22px;height:22px;fill:currentColor}
+@media(max-width:760px){.hero .in{grid-template-columns:minmax(0,1fr);gap:22px}.hero p{margin:12px 0 0}.hero .btn.go{display:none}
+.reel{height:auto;min-height:0;width:100%;max-width:420px;margin:auto;border-radius:22px}#snd{bottom:auto;top:16px}}
+</style>
+<header class="bar"><div class="in"><b>Adem Ferahtia</b><a class="btn" href="#contact">Contact me</a></div></header>
+<section class="hero"><div class="in">
+<div><h1>You film it. I’ll make it hard to skip.</h1><p>I’m Adem. I edit YouTube videos, ads and shorts. Send me your footage and I’ll do the rest.</p><a class="btn go" href="#videos">See my videos</a></div>
+<div class="reel"><video id="reel" src="v/showreel.mp4" poster="v/showreel.jpg" muted loop playsinline preload="auto" aria-label="Adem's showreel, 20 seconds"></video>
+<button id="snd" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9z"/><path d="M16 7.500a6 6 0 010 9M18.500 4.500a10 10 0 010 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Play with sound</span></button></div>
+</div></section>
+
+<style>
+.wide,.tall{display:grid;gap:34px 24px;margin-top:26px}
+.wide{grid-template-columns:repeat(3,minmax(0,1fr))}.tall{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wide+h2{margin-top:clamp(52px,6vw,80px)}
+.t{display:block;align-self:start;padding:0;border:0;background:none;text-align:left;font-weight:600;font-size:19px;line-height:1.3;border-radius:18px}
+.t span{display:block;position:relative;border-radius:18px;overflow:hidden;background:var(--soft);margin-bottom:12px}
+.wide span{aspect-ratio:16/9}.tall span{aspect-ratio:4/5}
+.t img{width:100%;height:100%;object-fit:cover;transition:transform .3s}
+.t i{position:absolute;left:14px;bottom:14px;width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.t i svg{width:21px;height:21px;fill:var(--blue);margin-left:4px}
+.t:hover img{transform:scale(1.04)}.t:hover i{background:var(--blue)}.t:hover i svg{fill:#fff}
+@media(max-width:900px){.wide{grid-template-columns:repeat(2,minmax(0,1fr))}.tall{gap:28px 18px;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.wide{grid-template-columns:minmax(0,1fr);gap:26px}.tall{gap:24px 14px}.tall .t{font-size:17px}.t i{left:10px;bottom:10px;width:48px;height:48px}}
+</style>
+<main>
+<section class="band" id="videos"><div class="in"><h2>YouTube and ads</h2><div class="wide" id="wide"></div><h2>Shorts</h2><div class="tall" id="tall"></div></div></section>
+
+<style>
+.say{background:var(--soft)}.say h2{text-align:center}
+.say blockquote{margin:0;font-weight:600;font-size:21px;line-height:1.4}
+.say figure{margin:0;background:#fff;border-radius:22px;padding:28px}
+.say .top{background:none;text-align:center;padding:26px 0 40px}
+.say .top blockquote{margin:16px auto 0;font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.12;letter-spacing:-.022em;max-width:17em;text-wrap:balance}
+.star{width:172px;height:32px;fill:var(--blue);margin:auto;display:block}
+.more figure{display:grid;place-items:center;text-align:center}.more blockquote{text-wrap:balance}
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+@media(max-width:860px){.more{grid-template-columns:minmax(0,1fr);gap:14px}.say figure{padding:24px}.say .top{padding:22px 0 30px}}
+</style>
+<section class="band say"><div class="in"><h2>What clients say</h2>
+<figure class="top"><svg class="star" viewBox="0 0 172 32" role="img" aria-label="5 out of 5 stars" id="stars"></svg><blockquote>“Adem did a terrific job on the video editing project.”</blockquote></figure>
+<div class="more"><figure><blockquote>“That was the best 1 minute of my life… that was so good, hahaha”</blockquote></figure>
+<figure><blockquote>“Very good, thank you. I’ll have another one for you to start today, if you’re able.”</blockquote></figure>
+<figure><blockquote>“Yeah, looks good, thanks.”</blockquote></figure></div></div></section>
+
+<!-- app icons: Font Awesome Free 6.7.2, fontawesome.com, CC BY 4.0 -->
+<style>
+#contact{background:var(--blue);color:#fff;text-align:center}
+#contact h2{font-size:clamp(38px,5.4vw,66px)}#contact p{font-size:21px;margin:14px 0 34px}
+.apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.apps a{display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;color:var(--ink);border-radius:24px;padding:30px 8px 24px;text-decoration:none;transition:transform .2s}
+.apps svg{width:54px;height:54px;fill:var(--blue);margin-bottom:14px}
+.apps b{font-weight:800;font-size:21px;line-height:1.2}.apps small{font-size:15px;color:#4d4579;margin-top:3px;max-width:100%;overflow-wrap:anywhere}
+.apps a:hover{transform:translateY(-5px)}.apps a:hover svg{fill:var(--ink)}#contact :focus-visible{outline-color:#fff}
+#note{min-height:28px;margin:22px 0 0!important;font-size:18px!important}
+@media(max-width:900px){.apps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#email{grid-column:1/-1}.apps a{padding:24px 8px 20px;border-radius:20px}}
+</style>
+<section class="band" id="contact"><div class="in"><h2>Need a video edited?</h2><p>Tap an app and send me a message.</p>
+<div class="apps">
+<a id="email" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=afmotion.pro@gmail.com&amp;su=Video%20editing"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 4h17A2.500 2.500 0 0123 6.500v.7l-11 6.300L1 7.200v-.7A2.500 2.500 0 013.500 4zM1 9.500V17.500A2.500 2.500 0 003.500 20h17a2.500 2.500 0 002.500-2.500V9.500l-11 6.300z"/></svg><b>Email</b><small>afmotion.pro@gmail.com</small></a>
+<a id="whatsapp" target="_blank" rel="noopener" href="https://wa.me/213558785694"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg><b>WhatsApp</b><small>+213 558 785 694</small></a>
+<a id="instagram" target="_blank" rel="noopener" href="https://www.instagram.com/afmotion7/"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg><b>Instagram</b><small>@afmotion7</small></a>
+<a id="tiktok" target="_blank" rel="noopener" href="https://www.tiktok.com/@ademxedits"><svg viewBox="0 0 448 512" aria-hidden="true"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg><b>TikTok</b><small>@ademxedits</small></a>
+<a id="discord" target="_blank" rel="noopener" href="https://discord.com/channels/@me"><svg viewBox="0 0 640 512" aria-hidden="true"><path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z"/></svg><b>Discord</b><small>adem9982</small></a>
+</div><p id="note" role="status"></p></div></section>
+</main>
+
+<style>
+dialog{border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0b0624;overflow:hidden}
+dialog[open]{display:grid;place-items:center}
+dialog video{width:100vw;height:100dvh;object-fit:contain;padding:min(72px,9dvh) 0 0}
+#x{position:fixed;top:10px;right:14px;z-index:2;display:flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border:0;border-radius:99px;background:#fff;color:var(--ink);font-weight:600}
+@media(min-width:900px){dialog video{padding-bottom:28px}}
+</style>
+<dialog id="box" aria-label="Video player"><button id="x" type="button">Close</button><video id="big" controls playsinline></video></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const wide=[['effects','Talking head with effects'],['clint','Clint Eastwood documentary'],['speedrun','Minecraft documentary'],['fitness','Fitness product ad'],['explainer','YouTube explainer'],['streamer-story','Streamer story']];
+const tall=[['race','The finish line story'],['stream','Stream highlight'],['books','Making new book covers'],['spider','Spider-Man edit']];
+const tile=([id,name])=>`<button class="t" type="button" data-v="${id}" aria-label="Play ${name}"><span><img src="v/${id}.jpg" alt="" loading="lazy"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l18 10L4 22z"/></svg></i></span>${name}</button>`;
+$('wide').innerHTML=wide.map(tile).join('');$('tall').innerHTML=tall.map(tile).join('');
+$('stars').innerHTML=[0,1,2,3,4].map(i=>`<path transform="translate(${i*35} 0)" d="M16 2l4.200 9.100 9.900 1.200-7.300 6.800 1.900 9.800L16 24l-8.700 4.900 1.900-9.800L1.900 12.300l9.900-1.200z"/>`).join('');
+
+/* showreel: plays silently by itself, one tap restarts it with sound */
+const reel=$('reel'),snd=$('snd'),box=$('box'),big=$('big'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const go=()=>reel.play().catch(()=>{});let left=false;
+if(!calm)go();
+snd.onclick=()=>{reel.muted=false;reel.currentTime=0;reel.controls=true;reel.loop=false;snd.hidden=true;snd.style.display='none';go()};
+new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!reel.paused){left=true;reel.pause()}else if(e.isIntersecting&&left&&!box.open){left=false;go()}},{threshold:.15}).observe(reel);
+
+/* tap a video: it fills the screen. Close brings the page back. */
+document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;if(!reel.paused){reel.pause();left=true}
+ big.poster=`v/${b.dataset.v}.jpg`;big.src=`v/${b.dataset.v}.mp4`;box.showModal();big.play().catch(()=>{})});
+$('x').onclick=()=>box.close();box.onclick=e=>{if(e.target===box)box.close()};
+box.onclose=()=>{big.pause();big.removeAttribute('src');big.removeAttribute('poster');big.load()};
+
+/* phones open their own mail app; computers open a new Gmail message */
+if(matchMedia('(pointer:coarse)').matches){$('email').href='mailto:afmotion.pro@gmail.com?subject=Video%20editing';$('email').removeAttribute('target')}
+/* a Discord name can't be linked by itself, so it is copied while Discord opens. The email address is copied too, in case no mail app opens. */
+const note=(id,text,say)=>$(id).addEventListener('click',()=>{navigator.clipboard?.writeText(text).then(()=>{$('note').textContent=say},()=>{})});
+note('discord','adem9982','Copied adem9982. In Discord, tap Add Friend and paste it.');
+note('email','afmotion.pro@gmail.com','Email address copied too: afmotion.pro@gmail.com');
+}
+</script>
+</body>
+</html>
