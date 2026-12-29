@@ -117,14 +117,14 @@ h1{font-size:clamp(46px,8.2vw,114px)}
 .pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .pick label:has(input:checked) svg,.pick label:has(~label input:checked) svg{fill:var(--blue)}
 .pick label:has(input:focus-visible){outline:3px solid var(--blue)}
-#rf .note{font-size:15px;text-align:center;color:#4d4579}#rf .hp{position:absolute;left:-9999px}#rf .btn[disabled]{opacity:.6;cursor:default}#rs{text-align:center;font-weight:600;min-height:27px}
+#rf .note{font-size:15px;text-align:center;color:#4d4579}#alt{display:flex;flex-wrap:wrap;gap:12px}#alt[hidden]{display:none}#alt .btn{flex:1 1 220px}#rf .hp{position:absolute;left:-9999px}#rf .btn[disabled]{opacity:.6;cursor:default}#rs{text-align:center;font-weight:600;min-height:27px}
 </style>
 <section class="band" id="review"><div class="in"><h2>Worked with me? Leave a review</h2><p class="sub">Pick your stars and write a few words.</p>
 <form id="rf"><fieldset class="pick"><legend>Your rating, 1 to 5 stars</legend><label><input type="radio" name="stars" value="1" required aria-label="1 star"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l4.200 9.100 9.900 1.200-7.300 6.800 1.900 9.800L16 24l-8.700 4.900 1.900-9.800L1.900 12.300l9.900-1.200z"/></svg></label><label><input type="radio" name="stars" value="2" required aria-label="2 stars"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l4.200 9.100 9.900 1.200-7.300 6.800 1.900 9.800L16 24l-8.700 4.900 1.900-9.800L1.900 12.300l9.900-1.200z"/></svg></label><label><input type="radio" name="stars" value="3" required aria-label="3 stars"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l4.200 9.100 9.900 1.200-7.300 6.800 1.900 9.800L16 24l-8.700 4.900 1.900-9.800L1.900 12.300l9.900-1.200z"/></svg></label><label><input type="radio" name="stars" value="4" required aria-label="4 stars"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l4.200 9.100 9.900 1.200-7.300 6.800 1.900 9.800L16 24l-8.700 4.900 1.900-9.800L1.900 12.300l9.900-1.200z"/></svg></label><label><input type="radio" name="stars" value="5" required aria-label="5 stars"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l4.200 9.100 9.900 1.200-7.300 6.800 1.900 9.800L16 24l-8.700 4.900 1.900-9.800L1.900 12.300l9.900-1.200z"/></svg></label></fieldset>
 <label for="rname">Your name or channel<input type="text" id="rname" name="name" maxlength="60" autocomplete="name" required></label>
 <label for="rtext">Your comment<textarea id="rtext" name="comment" maxlength="600" required></textarea></label>
 <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="btn" type="submit">Send my review</button><p class="note">Adem reads every review before it goes on this page. Your name and comment may be shown here.</p><p id="rs" role="status"></p></form></div></section>
+<button class="btn" type="submit">Send my review</button><p class="note">Adem reads every review before it goes on this page. Your name and comment may be shown here.</p><p id="rs" role="status"></p><div id="alt" hidden><a class="btn" id="aw" target="_blank" rel="noopener">Send on WhatsApp</a><a class="btn" id="am" target="_blank" rel="noopener">Send by email</a></div></form></div></section>
 </main>
 
 <style>
@@ -162,8 +162,11 @@ box.onclose=()=>{big.pause();big.removeAttribute('src');big.removeAttribute('pos
 $('rf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),d=new FormData(f),st=$('rs');if(d.get('_honey'))return;
  b.disabled=true;st.textContent='Sending...';
  try{const q=await fetch('https://formsubmit.co/ajax/afmotion.pro@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:`New ${d.get('stars')}-star review from ${d.get('name')}`,_template:'table',stars:d.get('stars')+' out of 5',name:d.get('name'),comment:d.get('comment')})});
-  const a=await q.json();if(!q.ok||String(a.success)!=='true')throw 0;f.reset();st.textContent='Thank you! Your review was sent to Adem.'}
- catch{st.textContent='That did not send. Please try again, or message me on an app above.'}
+  const a=await q.json();if(!q.ok||String(a.success)!=='true')throw Error(q.status+' '+a.message);f.reset();$('alt').hidden=true;st.textContent='Thank you! Your review was sent to Adem.'}
+ catch(x){/* backup: the same review, ready to send on WhatsApp or by email */
+  const t=encodeURIComponent(`Review for Adem: ${d.get('stars')} out of 5 stars\n${d.get('comment')}\nFrom ${d.get('name')}`);
+  $('aw').href='https://wa.me/213558785694?text='+t;$('am').href=(matchMedia('(pointer:coarse)').matches?'mailto:afmotion.pro@gmail.com?subject=':'https://mail.google.com/mail/?view=cm&fs=1&to=afmotion.pro@gmail.com&su=')+encodeURIComponent('Review for Adem')+'&body='+t;$('alt').hidden=false;
+  st.textContent='One more tap: choose how to send your review.'+(location.search==='?debug'?' ['+x.message+']':'')}
  b.disabled=false});
 
 /* phones open their own mail app; computers open a new Gmail message */
