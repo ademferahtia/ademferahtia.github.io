@@ -86,6 +86,25 @@ h1{font-size:clamp(46px,8.2vw,114px)}
 <figure><blockquote>“Very good, thank you. I’ll have another one for you to start today, if you’re able.”</blockquote></figure>
 <figure><blockquote>“Yeah, looks good, thanks.”</blockquote></figure></div></div></section>
 
+<style>
+#review{background:#fff}#review .in{max-width:640px}#review h2,#review .sub{text-align:center}#review .sub{margin:12px 0 28px}
+#rf{display:grid;gap:20px}#rf>label{font-weight:600}
+#rf input[type=text],#rf textarea{display:block;width:100%;margin-top:8px;padding:14px 16px;border:2px solid #b9b2e6;border-radius:14px;background:#fff;color:var(--ink);font:inherit}
+#rf textarea{min-height:130px;resize:vertical}#rf input[type=text]:focus,#rf textarea:focus{outline:0;border-color:var(--blue)}
+.pick{border:0;margin:0;padding:0;display:flex;justify-content:center;gap:4px}.pick legend{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pick label{position:relative;width:56px;height:56px;padding:6px;cursor:pointer;border-radius:12px}.pick svg{display:block;width:44px;height:44px;fill:#d5cff5}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick label:has(input:checked) svg,.pick label:has(~label input:checked) svg{fill:var(--blue)}
+.pick label:has(input:focus-visible){outline:3px solid var(--blue)}
+#rf .note{font-size:15px;text-align:center;color:#4d4579}#rf .hp{position:absolute;left:-9999px}#rf .btn[disabled]{opacity:.6;cursor:default}#rs{text-align:center;font-weight:600;min-height:27px}
+</style>
+<section class="band" id="review"><div class="in"><h2>Worked with me? Leave a review</h2><p class="sub">Pick your stars and write a few words.</p>
+<form id="rf"><fieldset class="pick"><legend>Your rating, 1 to 5 stars</legend><label><input type="radio" name="stars" value="1" required aria-label="1 star"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l4.200 9.100 9.900 1.200-7.300 6.800 1.900 9.800L16 24l-8.700 4.900 1.900-9.800L1.900 12.300l9.900-1.200z"/></svg></label><label><input type="radio" name="stars" value="2" required aria-label="2 stars"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l4.200 9.100 9.900 1.200-7.300 6.800 1.900 9.800L16 24l-8.700 4.900 1.900-9.800L1.900 12.300l9.900-1.200z"/></svg></label><label><input type="radio" name="stars" value="3" required aria-label="3 stars"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l4.200 9.100 9.900 1.200-7.300 6.800 1.900 9.800L16 24l-8.700 4.900 1.900-9.800L1.900 12.300l9.900-1.200z"/></svg></label><label><input type="radio" name="stars" value="4" required aria-label="4 stars"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l4.200 9.100 9.900 1.200-7.300 6.800 1.900 9.800L16 24l-8.700 4.900 1.900-9.800L1.900 12.300l9.900-1.200z"/></svg></label><label><input type="radio" name="stars" value="5" required aria-label="5 stars"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2l4.200 9.100 9.900 1.200-7.300 6.800 1.900 9.800L16 24l-8.700 4.900 1.900-9.800L1.900 12.300l9.900-1.200z"/></svg></label></fieldset>
+<label for="rname">Your name or channel<input type="text" id="rname" name="name" maxlength="60" autocomplete="name" required></label>
+<label for="rtext">Your comment<textarea id="rtext" name="comment" maxlength="600" required></textarea></label>
+<input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn" type="submit">Send my review</button><p class="note">Adem reads every review before it goes on this page. Your name and comment may be shown here.</p><p id="rs" role="status"></p></form></div></section>
+
 <!-- app icons: Font Awesome Free 6.7.2, fontawesome.com, CC BY 4.0 -->
 <style>
 #contact{background:var(--blue);color:#fff;text-align:center}
@@ -138,6 +157,14 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b
  big.poster=`v/${b.dataset.v}.jpg`;big.src=`v/${b.dataset.v}.mp4`;box.showModal();big.play().catch(()=>{})});
 $('x').onclick=()=>box.close();box.onclick=e=>{if(e.target===box)box.close()};
 box.onclose=()=>{big.pause();big.removeAttribute('src');big.removeAttribute('poster');big.load()};
+
+/* reviews are emailed to Adem through formsubmit.co, and he chooses which ones go on the page */
+$('rf').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button'),d=new FormData(f),st=$('rs');if(d.get('_honey'))return;
+ b.disabled=true;st.textContent='Sending...';
+ try{const q=await fetch('https://formsubmit.co/ajax/afmotion.pro@gmail.com',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:`New ${d.get('stars')}-star review from ${d.get('name')}`,_template:'table',stars:d.get('stars')+' out of 5',name:d.get('name'),comment:d.get('comment')})});
+  const a=await q.json();if(!q.ok||String(a.success)!=='true')throw 0;f.reset();st.textContent='Thank you! Your review was sent to Adem.'}
+ catch{st.textContent='That did not send. Please try again, or message me on an app below.'}
+ b.disabled=false});
 
 /* phones open their own mail app; computers open a new Gmail message */
 if(matchMedia('(pointer:coarse)').matches){$('email').href='mailto:afmotion.pro@gmail.com?subject=Video%20editing';$('email').removeAttribute('target')}
